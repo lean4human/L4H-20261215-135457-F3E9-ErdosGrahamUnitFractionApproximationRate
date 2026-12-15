@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-135457-F3E9-ErdosGrahamUnitFractionApproximationRate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "657b5759758d769e66a301c49b090c934da2a4e18665b66b92b3b3390efb0dc7",
+      "source": {
+        "revision": "5e5acfdb261d8e846042cbd52ab5dd4b937e06b7",
+        "path": "README.md",
+        "sha256": "e316220129d29edc6f5607b124c77472e993e9bd0d0b85399322e77415cbeb6a",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed p. 40 (PDF p. 36), the exponential-rate conjecture in the minimum-error paragraph, with admissibility defined on printed p. 32.",
+        "prior_credit": "Erdős and Graham proposed the rate and gave the reciprocal least common multiple as a lower bound for the error. Vjekoslav Kovač identified the equivalent minimum over nonzero gaps, and the pinned Formal Conjectures development proves the equivalence. Quanyu Tang’s Theorem 4.1 gives an upper bound with a sublinear exponent. Will Sawin’s later forum discussion gives conditional constraints on the proposed rate."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, call a set $A\\subseteq\\{1,\\ldots,N\\}$ admissible if every subset $S\\subseteq A$, including $A$ itself, satisfies $\\sum_{s\\in S}1/s\\ne 1$. Define the minimum absolute error by\n$$\n\\delta(N)=\\min_{\\substack{A\\subseteq\\{1,\\ldots,N\\}\\\\ A\\text{ admissible}}}\\left|1-\\sum_{a\\in A}\\frac{1}{a}\\right|.\n$$\nIs there a real constant $c$ with $0<c<1$ such that\n$$\n\\delta(N)=e^{-(c+o(1))N}\\qquad(N\\to\\infty)?\n$$\nEquivalently, does $-\\log\\delta(N)/N$ converge to a number strictly between zero and one?",
+          "title": "Erdős and Graham’s conjecture on the exponential rate of unit-fraction approximation to one",
+          "value": "An answer determines whether the minimum positive error from reciprocal sums with distinct bounded denominators has a limiting exponential rate strictly between zero and one."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，若集合 $A\\subseteq\\{1,\\ldots,N\\}$ 的每个子集 $S\\subseteq A$（包括 $A$ 本身）都满足 $\\sum_{s\\in S}1/s\\ne 1$，则称 $A$ 为允许集合。定义最小绝对误差\n$$\n\\delta(N)=\\min_{\\substack{A\\subseteq\\{1,\\ldots,N\\}\\\\ A\\text{ 为允许集合}}}\\left|1-\\sum_{a\\in A}\\frac{1}{a}\\right|.\n$$\n是否存在实常数 $c$ 满足 $0<c<1$，使得\n$$\n\\delta(N)=e^{-(c+o(1))N}\\qquad(N\\to\\infty)?\n$$\n等价地，$-\\log\\delta(N)/N$ 是否收敛到严格介于零和一之间的数？",
+          "title": "埃尔德什与格雷厄姆关于单位分数和逼近一的指数率猜想",
+          "value": "回答这一猜想可判定互异且有界的分母所形成的倒数和逼近一时，最小正误差是否具有严格介于零和一之间的极限指数率。"
+        }
+      }
+    }
+  }
 }
