@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "S=∅ 的倒数和为 0。S=A 时总和为 1 会给出零误差。",
+      "clause": "en-admissibility",
+      "conclusion": "允许集合的误差落在 Lean 误差集合中。N≥3 的任一目录极小集合也满足允许条件。",
+      "definitions": "把 ε_s 取 1 的位置收为 S。Finset.Icc 1 N 含端点，Finset 表示互异分母。",
+      "dependencies": "正倒数使含有和为 1 的真子集的 A 至少多出 1/N。固定证明把它与目录极小误差的严格上界比较。[固定严格上界证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L243-L321) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373)",
+      "hypotheses": "每个 S⊆A 的倒数和均异于 1，包括 S=A。Lean 的非零筛选通过点态等价传递到最小值。",
+      "nonvacuity": "A=∅ 满足所有子集条件，误差为 1。",
+      "quantifiers": "For each N 量化正整数。固定 N 后在所有有限集合 A 中取值，原书条件对 A 的每个 S 量化。",
+      "scope_and_credit": "英文采用合著原定义。Kovač 提出最小值等价，Formal Conjectures 补给固定证明。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [Kovač 第 110 帖](https://www.erdosproblems.com/forum/thread/311#post-110) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 时 {1} 给零而排除。N=2 时 {2} 即可达到最小的 1/2。",
+      "clause": "zh-admissibility",
+      "conclusion": "原书的允许集合给正误差。反向比较在 N≥3 由目录极小集合满足禁子集条件得到。",
+      "definitions": "「允许集合」指 A 的幂集中没有倒数和为 1 的成员。Lean 以有限自然数子集表示候选 A。",
+      "dependencies": "固定 delta_eq_deltaEG 对 N≤2 单独证明，对 N≥3 使用严格小于 1/N 的结论。[固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373)",
+      "hypotheses": "分母在闭区间 [1,N] 内。S=A 明确包含在量化中。",
+      "nonvacuity": "空集允许且给 1，定义对所有正 N 有值。",
+      "quantifiers": "「对每个正整数」和「每个子集」分别对应 N 的范围和原书全部二值系数选择。",
+      "scope_and_credit": "中文完整表达页 32 的集合族与页 40 的禁含条件。[原书印刷页 32](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=28) · [原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "绝对值同时覆盖从一的上下两侧逼近。A=∅ 时求和为零。",
+      "clause": "en-minimum",
+      "conclusion": "sInf 取实际达到的最小误差。点态等价给出同一个 δ(N)。",
+      "definitions": "公式中的绝对值、总和及每项实数倒数分别对应 |…|、A.sum 和 (1 : ℝ) / n。",
+      "dependencies": "冻结定义与固定目录的 delta 只在命名和等价的有限集求和记法上有差异。固定 delta_eq_deltaEG 核对其最小值与原书相同。 [固定目录声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/311.lean#L40-L58) · [最小值等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373)",
+      "hypotheses": "零误差因 S=A 而被原书条件排除，Lean 显式要求 x ≠ 0。",
+      "nonvacuity": "有限多候选且至少有值 1，存在取到正误差的极小集合。",
+      "quantifiers": "对固定 N，最小值遍历所有允许 A。Lean 用存在 A 生成每个误差值 x。",
+      "scope_and_credit": "最小绝对误差在合著原段与 E311 目录中均明示。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [E311 目录](https://www.erdosproblems.com/311)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 时目录可同时从 {2} 和 {1,2} 取误差 1/2，原书允许 {2}，两种最小值一致。",
+      "clause": "zh-minimum",
+      "conclusion": "原稿与 Lean 表达的最小误差均为实数，且严格为正。",
+      "definitions": "「允许集合」限定最小值下方的取值范围。A.sum 对 A 的每个自然数取一次实数倒数。",
+      "dependencies": "最小值的双向比较用固定 delta_eq_deltaEG。[固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373)",
+      "hypotheses": "原书用全部子集条件，Lean 用非零绝对误差条件，所取最小值相同。",
+      "nonvacuity": "空集给出 1，有限性保证 sInf 有成员达到。",
+      "quantifiers": "每个 N 各自对所有允许子集取最小值，没有跨 N 共用一个 A 的要求。",
+      "scope_and_credit": "Tang 的定理 4.1 构造的总和是 1−1/t，给这一最小绝对误差上界。[Tang v2 定理 4.1](https://raw.githubusercontent.com/QuanyuTang/erdos-problem-311-note/3378153da80ff5db8962fc3ff2be083a7314a351/On_Erd%C5%91s_Problem_311_v2.pdf#page=6)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 也定义 N=0。此时可得 δ(0)=1，atTop 的正整数尾部避开了该点。",
+      "clause": "en-assumptions",
+      "conclusion": "δ(N)>0 支持对数和指数互逆，且归一化式在正整数上可除以 N。",
+      "definitions": "Finset 与 Finset.Icc 编码互异正分母，Real.log 是自然对数，sInf 在有限非空集合上等于最小值。",
+      "dependencies": "使用实数、有限和、下确界和滤子的 Mathlib 定义。固定证明给出最小值的可取性与正性。[固定有限性与正性证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L83-L128)",
+      "hypotheses": "取倒数的分母至少为 1。误差集合由绝对值与 x ≠ 0 保证正性。",
+      "nonvacuity": "空集为两版提供候选 1。有限区间的幂集保证候选只有有限多个。",
+      "quantifiers": "互异、正性、有限性及最小值达到对每个固定 N 成立。极限沿正整数。",
+      "scope_and_credit": "互异和全子集条件来自合著原定义及原页。[原书印刷页 32](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=28) · [原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 的最小误差为 1，N=2 为 1/2。N=0 只给自然数函数的一个初始点。",
+      "clause": "zh-assumptions",
+      "conclusion": "最小值达到且为正。N 的实数强制转换与中文中的除以 N 对应。",
+      "definitions": "实数绝对值与非零条件给正误差。Finset 的求和无重复分母。Real.log 采用自然底数。",
+      "dependencies": "固定库的 values_finite、one_mem_values、delta_mem、delta_pos 及允许版的对应引理覆盖这些性质。[固定有限性与正性证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L83-L128)",
+      "hypotheses": "空集的和为 0。每个实际分母 n 都落在 1 至 N。",
+      "nonvacuity": "正误差集合非空。N=3 时 {2,3} 给非平凡的误差 1/6。",
+      "quantifiers": "有限性与正性逐个 N 成立，极限含全部充分大的正整数。",
+      "scope_and_credit": "这组性质来自原书有限正分母模型，并支持指数写法与对数极限互换。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [固定对数极限等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L133-L156)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c=0 与 c=1 皆被排除。允许 o(1) 对任何有限前缀取相应值。",
+      "clause": "en-rate",
+      "conclusion": "指数式给出 −ln δ(N)/N=c+o(1)。由该极限反取 ε(N)=−ln δ(N)/N−c 并指数化得到原式。",
+      "definitions": "Set.Ioo (0 : ℝ) 1 表示严格开区间。atTop 是自然数趋于无穷的滤子，𝓝 c 是实数 c 的邻域滤子。",
+      "dependencies": "固定 conjecture_iff_EG、conjecture_iff_tendsto 和目录定理的类型提供双向对应。[固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373) · [固定对数极限等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L133-L156) · [固定目录声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/311.lean#L40-L58)",
+      "hypotheses": "对 N≥1 有 δ(N)>0 与 N>0，故可取自然对数及除以 N。",
+      "nonvacuity": "区间内 c 必须是整个序列的极限。存在允许集合或误差上界都不自动提供这个 c。",
+      "quantifiers": "存在同一个实常数 c。o(1) 是沿 N→∞ 趋零的一列实数，与 c 的存在量词区分。",
+      "scope_and_credit": "Erdős 与 Graham 提出此指数率。Tang 给误差上界，Sawin 的速率上界带猜想渐近式前提。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [Tang v2 定理 4.1](https://raw.githubusercontent.com/QuanyuTang/erdos-problem-311-note/3378153da80ff5db8962fc3ff2be083a7314a351/On_Erd%C5%91s_Problem_311_v2.pdf#page=6) · [Sawin 第 7311 帖](https://www.erdosproblems.com/forum/thread/311#post-7311)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "容许对有限多个 N 调整 o(1) 项的值。c 的两个端点均不满足条件。",
+      "clause": "zh-rate",
+      "conclusion": "如果目标成立，归一化负对数有区间内的极限，如果目标为假，则区间内任何 c 都不是该序列的极限。",
+      "definitions": "「严格介于零和一之间」对应 Set.Ioo。Real.log 前的负号、实数除法及极限均与中文公式一致。",
+      "dependencies": "固定 conjecture_iff_tendsto 证明取对数和指数化两方向，delta_eq_deltaEG 在每个 N 转换 δ。[固定对数极限等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L133-L156) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373)",
+      "hypotheses": "δ(N)>0，且在 N≥1 的尾部 N 可作实数非零分母。",
+      "nonvacuity": "正整数尾部无界，存在量化要求的是同一全序列的极限。",
+      "quantifiers": "「存在实常数」对应 ∃ c。c 单次选定，归一化负对数沿正整数收敛。",
+      "scope_and_credit": "中文保留了合著猜想的完整真假问。Tang 的次线性指数界与 Sawin 的条件约束均为部分结果。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [Tang v2 定理 4.1](https://raw.githubusercontent.com/QuanyuTang/erdos-problem-311-note/3378153da80ff5db8962fc3ff2be083a7314a351/On_Erd%C5%91s_Problem_311_v2.pdf#page=6) · [Sawin 第 7311 帖](https://www.erdosproblems.com/forum/thread/311#post-7311)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3a1fdeb089e2f0e138861beecbc129acde336770a6eeb3298b907ea6ead4e1a",
+  "repository": "lean4human/L4H-20261215-135457-F3E9-ErdosGrahamUnitFractionApproximationRate",
+  "reviewer_operation": "site-review-s9fw6Pq9cOFVhz7wZAL4RODgX3jgDqiv9mAxExnEJAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已直接核对固定页图 ErGr80-pdf-36.png 和 ErGr80-pdf-28.png，并与 source-handoff.md 的 E311、E312 坐标对照。Erdős 与 Graham 在 §4 印刷页 40 对禁含 \\(\\mathcal X\\) 成员的集合取绝对误差最小值，并明确猜测 \\(e^{-(c+o(1))n}\\) 及 \\(0<c<1\\)。印刷页 32 的 \\(\\mathcal X=\\bigcup_{n\\ge1}\\mathcal X_n\\) 和页 40 的二值系数正好覆盖冻结稿中的每个子集。原书的倒数最小公倍数下界由共同分母直接得到，结合素数定理只给出归一化负对数的上极限至多为 1。目录换用非零误差的最小值，固定的 delta_eq_deltaEG 保证所有 N 的值相同，两个猜想在同一个固定 c 下双向等价，故证明或否证 Lean 目标均回答该猜想句。紧邻下一段的 E312 量化总和阈值和项数，并容许子和恰好等于 1，已核对既有 C3F5 的中英文留档。revision 3 的已保存引文与管理回读逐项一致。1980 原书引文是 original-conjecture，署名及年代正确。目录给出现代题面，Kovač 第 110 帖提出点态等价，固定 Lean 证明点态等价及两版猜想等价。Tang v2 定理 4.1 对某个绝对常数 \\(c_0>0\\) 和一切充分大的 \\(N\\) 给出 \\(\\delta(N)\\le\\exp[-c_0N/((\\log N)^3(\\log\\log N)^3)]\\)。虽然 §2.2 的显示定义少了绝对值，证明实际构造总倒数和为 \\(1-1/t\\) 的集合，\\(t\\ge2\\)，所有子集的和小于一，故绝对误差为 \\(1/t\\)，该界确实适用于原书定义。这是所核目录列出的部分误差上界，其指数大小为 \\(o(N)\\)，折算为归一化负对数的下界趋于零。Sawin 第 7311 帖在猜想渐近式成立的前提下得到 \\(c\\le C\\)，\\(C\\) 约为 0.69。7 月 3 日第 7324 帖的启发式候选由 Steve Fan 提出。已核资料中的五条背景引文都只覆盖相应辅助或部分结果，固定的主声明仍有占位。 [原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [原书印刷页 32](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=28) · [E311 目录](https://www.erdosproblems.com/311) · [Kovač 第 110 帖](https://www.erdosproblems.com/forum/thread/311#post-110) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373) · [固定对数极限等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L133-L156) · [Tang v2 定理 4.1](https://raw.githubusercontent.com/QuanyuTang/erdos-problem-311-note/3378153da80ff5db8962fc3ff2be083a7314a351/On_Erd%C5%91s_Problem_311_v2.pdf#page=6) · [Sawin 第 7311 帖](https://www.erdosproblems.com/forum/thread/311#post-7311) · [Steve Fan 第 7324 帖](https://www.erdosproblems.com/forum/thread/311#post-7324)",
+  "source_digest": "79176ec7aae77fc14f560674339ea5be796e0f20c420f0812dfcb495976faa21",
+  "target_id": "proposition"
+}
