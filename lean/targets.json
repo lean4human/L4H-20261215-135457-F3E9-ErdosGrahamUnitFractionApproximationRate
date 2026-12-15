@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "657b5759758d769e66a301c49b090c934da2a4e18665b66b92b3b3390efb0dc7",
-      "source": {
-        "revision": "8670b79dd4113f3515c65803ce50e59c305c2f56",
-        "path": "README.md",
-        "sha256": "79176ec7aae77fc14f560674339ea5be796e0f20c420f0812dfcb495976faa21",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 4, Unit Fractions, printed p. 40 (PDF p. 36), the exponential-rate conjecture in the minimum-error paragraph, with admissibility defined on printed p. 32.",
-        "prior_credit": "Erdős and Graham proposed the rate and gave the reciprocal least common multiple as a lower bound for the error. Vjekoslav Kovač identified the equivalent minimum over nonzero gaps, and the pinned Formal Conjectures development proves the equivalence. Quanyu Tang’s Theorem 4.1 gives an upper bound with a sublinear exponent. Will Sawin’s later forum discussion gives conditional constraints on the proposed rate."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $N$, call a set $A\\subseteq\\{1,\\ldots,N\\}$ admissible if every subset $S\\subseteq A$, including $A$ itself, satisfies $\\sum_{s\\in S}1/s\\ne 1$. Define the minimum absolute error by\n$$\n\\delta(N)=\\min_{\\substack{A\\subseteq\\{1,\\ldots,N\\}\\\\ A\\text{ admissible}}}\\left|1-\\sum_{a\\in A}\\frac{1}{a}\\right|.\n$$\nIs there a real constant $c$ with $0<c<1$ such that\n$$\n\\delta(N)=e^{-(c+o(1))N}\\qquad(N\\to\\infty)?\n$$\nEquivalently, does $-\\log\\delta(N)/N$ converge to a number strictly between zero and one?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于单位分数和逼近一的指数率猜想",
           "value": "回答这一猜想可判定互异且有界的分母所形成的倒数和逼近一时，最小正误差是否具有严格介于零和一之间的极限指数率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N=0 时 Finset.Icc 1 0 为空，目录与原书定义自然延伸后的最小误差均为 1。N=1 的两种最小值均为 1，N=2 均为 1/2 且可由 {2} 达到。atTop 的尾部上 N≥1，N=0 的总化除法不改变极限。零误差被排除，误差取绝对值，c=0 和 c=1 被严格排除。",
+        "correspondence": {
+          "conclusion": "两种语言均要求 δ(N)=exp(−(c+o(1))N)。对 N≥1 令 ε(N)=−ln δ(N)/N−c，原式等价于 ε(N)→0。Lean 用 Real.log、自然数 atTop 和 c 的邻域滤子表达同一极限。",
+          "correspondence": "两个候选误差集合的定义不同，但两者的最小值对每个 N 相等。取 S=A 可知原书的候选误差都非零。若目录的极小集合含真子集 S 且 S 的倒数和为 1，剩余分母贡献的倒数和至少为 1/N。固定的 delta_lt_inv 对 N≥3 给出严格反界，故该极小集合同样允许。delta_eq_deltaEG 单独覆盖 N≤2。conjecture_iff_EG 和 conjecture_iff_tendsto 补齐猜想两个方向的等价。[固定严格上界证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L243-L321) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373) · [固定对数极限等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L133-L156)",
+          "definitions": "两种语言均对 A⊆{1,…,N} 的每个子集 S⊆A 要求倒数和异于 1，再取 A 的总倒数和与 1 的绝对误差的最小值。Lean 在 Finset.Icc 1 N 上用集合生成式收集所有非零绝对误差，以 sInf 取最小值。Finset.sum 给出对互异分母的求和，(1 : ℝ) / n 将自然数分母转入实数后求倒数。",
+          "hypotheses": "每个 N 为正整数，集合 A 和 S 均可为空，S 也可等于 A。Lean 的函数定义域为 ℕ，atTop 的尾部由正整数构成。实常数 c 在极限之外存在量化，且满足 0<c<1。",
+          "reviewer": "site-review-s9fw6Pq9cOFVhz7wZAL4RODgX3jgDqiv9mAxExnEJAk",
+          "scope": "本题覆盖印刷页 40 最小误差段的指数率猜想，原段首问的一般最小值估计可独立追踪。下一段 E312 用总倒数和阈值和单侧子和误差，已核对其站内双语留档 C3F5。原书引文登记为 original-conjecture，另五条保存为背景引文，覆盖目录、Kovač 的桥、已固定形式证明、Tang 的误差上界和 Sawin 的条件速率界。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [E311 目录](https://www.erdosproblems.com/311) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373) · [Tang v2 定理 4.1](https://raw.githubusercontent.com/QuanyuTang/erdos-problem-311-note/3378153da80ff5db8962fc3ff2be083a7314a351/On_Erd%C5%91s_Problem_311_v2.pdf#page=6) · [Sawin 第 7311 帖](https://www.erdosproblems.com/forum/thread/311#post-7311)",
+          "source_statement": "1980 年合著《Old and New Problems and Results in Combinatorial Number Theory》第 4 节 Unit Fractions，印刷页 40（PDF 页 36）。最小误差段的猜想句为 “It should be $e^{-(c+o(1))n}$ for some $c$, $0<c<1$.” 该段用取 0 或 1 的系数枚举所有子集。印刷页 32（PDF 页 28）定义的集合族由互异正整数的倒数和为一的集合组成。[原书印刷页 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36) · [原书印刷页 32](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=28)"
+        },
+        "dependencies": "冻结 Lean 只导入 Mathlib。原书与目录之间用固定 UnitFractionGap.lean 的 delta_eq_deltaEG、conjecture_iff_EG 和 conjecture_iff_tendsto 核对。固定的 Erdos311.erdos_311 保留占位，部分上界是文献背景。KaTeX 0.19.1 严格模式解析通过英文 11 式和中文 12 式。[固定目录声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/311.lean#L40-L58) · [固定最小值与猜想等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L326-L373) · [固定对数极限等价证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/NumberTheory/UnitFractionGap.lean#L133-L156)",
+        "domains": "N 和分母属于自然数。每个分母 n 满足 1≤n≤N，集合作为 Finset 自动保证互异。候选误差、样点和极限常数都是实数。除以 N 时 N 转为实数。对数为自然对数，c 属于实数开区间 (0,1)。",
+        "evidence": {
+          "audit_sha256": "aa2d34e43e71154897a0fbc62956cb67cfab1fc611aea701cb7f299daa11c8b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3a1fdeb089e2f0e138861beecbc129acde336770a6eeb3298b907ea6ead4e1a"
+        },
+        "nonvacuity": "空集给误差 1。所有候选集合来自有限区间的幂集，非零绝对误差严格为正，所以实数下确界是可取到的正最小值，自然对数有通常的实数含义。N=3 时 {2,3} 可取得误差 1/6。正整数的无界尾部给出了实质性的极限要求。",
+        "preparer": "site-publication-8670b79dd4113f3515c65803ce50e59c305c2f56",
+        "reviewer": "site-review-s9fw6Pq9cOFVhz7wZAL4RODgX3jgDqiv9mAxExnEJAk",
+        "source_sha256": "79176ec7aae77fc14f560674339ea5be796e0f20c420f0812dfcb495976faa21",
+        "target_digest": "657b5759758d769e66a301c49b090c934da2a4e18665b66b92b3b3390efb0dc7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed p. 40 (PDF p. 36), the exponential-rate conjecture in the minimum-error paragraph, with admissibility defined on printed p. 32.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham proposed the rate and gave the reciprocal least common multiple as a lower bound for the error. Vjekoslav Kovač identified the equivalent minimum over nonzero gaps, and the pinned Formal Conjectures development proves the equivalence. Quanyu Tang’s Theorem 4.1 gives an upper bound with a sublinear exponent. Will Sawin’s later forum discussion gives conditional constraints on the proposed rate.",
+        "revision": "8670b79dd4113f3515c65803ce50e59c305c2f56",
+        "sha256": "79176ec7aae77fc14f560674339ea5be796e0f20c420f0812dfcb495976faa21"
+      },
+      "state": "ready",
+      "target_digest": "657b5759758d769e66a301c49b090c934da2a4e18665b66b92b3b3390efb0dc7"
     }
   }
 }
